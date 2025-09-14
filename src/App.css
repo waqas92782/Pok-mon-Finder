@@ -1,0 +1,349 @@
+/* PocomoanCard.css
+   Styles for the Pokemon card component
+   - Clean modern card with soft shadows, subtle gradients
+   - Responsive layout: stacks on small screens, grid on larger
+   - Uses CSS custom properties so you can easily tweak colors
+*/
+
+:root {
+  --card-bg: #ffffff;
+  --accent: #ffcb05; /* pokeball yellow */
+  --muted: #6b7280;
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --shadow-strong: 0 12px 30px rgba(15, 23, 42, 0.12);
+  --radius: 14px;
+  --gap: 12px;
+  --glass: rgba(255, 255, 255, 0.55);
+}
+/* ===== Global reset to avoid unexpected overflow ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* optional: prevent accidental horizontal overflow from other elements */
+  overflow-x: hidden;
+}
+
+/* ===== Header fixes ===== */
+header {
+  width: 100%;
+  box-sizing: border-box; /* important so padding doesn't add to width */
+  padding: 24px 16px; /* slightly reduced padding to help small screens */
+  max-width: 1200px;
+  text-align: center;
+  background: linear-gradient(135deg, #ff5959, #ffcb05, #ffffff);
+  border-bottom: 4px solid #111827;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  margin: 0 auto 20px;
+  overflow: hidden; /* prevents children (like big text-shadow) from producing overflow */
+}
+
+.center-fullscreen {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+/* spinner */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 5px solid rgba(0,0,0,0.08);
+  border-top-color: #ff5959;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* error box */
+.error-box {
+  background: #fff6f6;
+  border: 1px solid rgba(255, 89, 89, 0.12);
+  padding: 20px;
+  border-radius: 10px;
+  color: #881111;
+  text-align: center;
+  max-width: 720px;
+  margin: 12px;
+}
+/* Header title */
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  /* reduce heavy shadows that might cause visual overflow */
+  text-shadow: 1.5px 1.5px 0px #111827, 3px 3px 0px rgba(0, 0, 0, 0.12);
+  font-family: "Press Start 2P", cursive, Inter, sans-serif;
+}
+
+/* Mobile tweaks: smaller text + lighter shadow */
+@media (max-width: 600px) {
+  header {
+    padding: 18px 12px;
+  }
+  header h1 {
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 0px #111827;
+  }
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin: 20px auto 30px;
+}
+
+.search-box input {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 16px;
+  border: 2px solid #ffcb05;
+  border-radius: 30px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.search-box input:focus {
+  border-color: #ff5959;
+  box-shadow: 0 6px 14px rgba(255, 89, 89, 0.25);
+}
+
+.search-box input::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+
+.pokemon-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ek line me 4 cards */
+  gap: 20px; /* cards ke darmiyan space */
+  padding: 20px;
+  justify-items: center; /* cards ko center align */
+}
+
+/* Responsive ke liye */
+@media (max-width: 1024px) {
+  .pokemon-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .pokemon-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .pokemon-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reset list style inside cards (component wraps an <li>) */
+.pokemon-card {
+  list-style: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px; /* card width */
+  margin: 16px auto;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card-bg) 0%, #f8fafc 100%);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  position: relative;
+  overflow: hidden;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-strong);
+}
+
+figure {
+  margin: 0;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.01));
+  border-radius: 50%;
+  padding: 18px;
+}
+
+.pokemon-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.08));
+}
+
+.pokemon-name {
+  margin: 12px 0 6px;
+  text-transform: capitalize;
+  font-size: 1.4rem;
+  letter-spacing: 0.6px;
+  color: #0f172a;
+  text-align: center;
+}
+
+.pokemon-info {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.pokemon-highlight {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 203, 5, 0.12),
+    rgba(99, 102, 241, 0.04)
+  );
+  padding: 8px 12px;
+  border-radius: 999px;
+  display: inline-block;
+  color: #111827;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Grid of three columns used twice in the component */
+.grid-three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  width: 100%;
+  margin-top: 12px;
+}
+
+.grid-three-cols .pokemon-info {
+  background: rgba(15, 23, 42, 0.02);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.grid-three-cols .pokemon-info span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* small tweaks for the first info block where label should be inline */
+.pokemon-info > span {
+  font-weight: 700;
+  color: #0f172a;
+  margin-right: 6px;
+  text-transform: capitalize;
+}
+
+/* Abilities cell: smaller text and wrap */
+.pokemon-info p {
+  margin: 0;
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+/* Decorative corner pokeball-like circle */
+.pokemon-card::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 203, 5, 0.18),
+    rgba(0, 0, 0, 0)
+  );
+  border-radius: 50%;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width: 520px) {
+  .pokemon-card {
+    max-width: 330px;
+    padding: 14px;
+  }
+
+  figure {
+    width: 120px;
+    height: 120px;
+    padding: 12px;
+  }
+
+  .grid-three-cols {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .pokemon-name {
+    font-size: 1.15rem;
+  }
+}
+
+/* Very small screens: convert the grids to two rows for better readability */
+@media (max-width: 360px) {
+  .grid-three-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-three-cols .pokemon-info:nth-child(3) {
+    grid-column: 1 / -1; /* make last item span full width */
+  }
+}
+
+/* Utility classes if you want to indicate type colors */
+.type-chip {
+  display: inline-block;
+  padding: 6px 10px;
+  margin: 4px 6px 0 0;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+  background: rgba(15, 23, 42, 0.04);
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* accessible focus outline when card is clickable */
+.pokemon-card:focus-within {
+  outline: 3px solid rgba(99, 102, 241, 0.12);
+}
+
+/* small animation for stat numbers */
+.pokemon-info p {
+  transition: transform 300ms ease;
+}
+.pokemon-card:hover .pokemon-info p {
+  transform: translateY(-2px);
+}
